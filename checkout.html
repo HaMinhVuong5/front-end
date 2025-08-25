@@ -1,0 +1,398 @@
+<!DOCTYPE html> <html lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vuong-Fruit Shop - Thanh toán</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        .cart-item:hover {
+            background-color: #f8f9fa;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+        }
+        .remove-item {
+            color: #dc3545;
+            cursor: pointer;
+        }
+        .remove-item:hover {
+            color: #bb2d3b;
+        }
+        .was-validated .form-control:invalid, .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+        }
+        .was-validated .form-control:invalid ~ .invalid-feedback {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-apple-alt me-2"></i>Vuong-Fruit
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Sản phẩm</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="checkout.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge bg-danger cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Checkout Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">Giỏ hàng của bạn</h2>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Sản phẩm</th>
+                                            <th>Giá</th>
+                                            <th>Số lượng</th>
+                                            <th>Tổng</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cart-items">
+                                        <!-- Cart items will be loaded here -->
+                                        <tr>
+                                            <td colspan="5" class="text-center py-5">
+                                                <p>Giỏ hàng của bạn đang trống</p>
+                                                <a href="products.html" class="btn btn-primary">Mua sắm ngay</a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Thông tin giao hàng</h5>
+                            <form id="checkout-form" class="needs-validation" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">Họ và tên đệm</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                        <div class="invalid-feedback">
+                                            Vui lòng nhập họ và tên đệmđệm
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Tên</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                        <div class="invalid-feedback">
+                                            Vui lòng nhập tên
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <div class="invalid-feedback">
+                                        Vui lòng nhập email hợp lệ
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Số điện thoại</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                    <div class="invalid-feedback">
+                                        Vui lòng nhập số điện thoại
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Địa chỉ</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                    <div class="invalid-feedback">
+                                        Vui lòng nhập địa chỉ
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="note" class="form-label">Ghi chú (tùy chọn)</label>
+                                    <textarea class="form-control" id="note" rows="3"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Đơn hàng của bạn</h5>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tạm tính:</span>
+                                <span id="subtotal"> 0 đ</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Phí vận chuyển:</span>
+                                <span id="shipping">30,000 đ</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fw-bold">Tổng cộng:</span>
+                                <span class="fw-bold" id="total">30,000 đ</span>
+                            </div>
+                            <button type="button" class="btn btn-success w-100" id="checkout-btn">Thanh toán</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Về chúng tôi</h5>
+                    <p>Fruit Shop chuyên cung cấp các loại trái cây tươi ngon, đảm bảo chất lượng.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liên hệ</h5>
+                    <p><i class="fas fa-map-marker-alt"></i> Phường Phú Lương, Quận Hà Đông, Hà Nội</p>
+                    <p><i class="fas fa-phone"></i> 0962276742</p>
+                    <p><i class="fas fa-envelope me-2"></i> vuonghafa@gmail.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo dõi chúng tôi</h5>
+                    <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">&copy; 2025 Fruit Shop. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        $(document).ready(function() {
+            // Load giỏ hàng khi trang được tải
+            loadCart();
+            // Cập nhật số lượng giỏ hàng
+            updateCartCount();
+            // Xử lý sự kiện thay đổi số lượng
+            $(document).on('click', '.quantity-minus', function() {
+                const id = $(this).data('id');
+                updateQuantity(id, -1);
+            });
+            $(document).on('click', '.quantity-plus', function() {
+                const id = $(this).data('id');
+                updateQuantity(id, 1);
+            });
+            $(document).on('change', '.quantity-input', function() {
+                const id = $(this).data('id');
+                const newQuantity = parseInt($(this).val());
+                if (newQuantity > 0) {
+                    updateQuantity(id, 0, newQuantity);
+                } else {
+                    $(this).val(1);
+                }
+            });
+            // Xử lý xóa sản phẩm
+            $(document).on('click', '.remove-item', function() {
+                const id = $(this).data('id');
+                removeFromCart(id);
+            });
+            // Xử lý thanh toán
+            $('#checkout-btn').on('click', function() {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                if (cart.length === 0) {
+                    alert('Giỏ hàng của bạn đang trống!');
+                    return;
+                }
+                // Kiểm tra form
+                const form = document.getElementById('checkout-form');
+                form.classList.add('was-validated');
+                if (form.checkValidity() === false) {
+                    return;
+                }
+                // Lấy thông tin thanh toán
+                const paymentMethod = $('input[name="paymentMethod"]:checked').attr('id');
+                // Tạo đơn hàng
+                const order = {
+                    customer: {
+                        firstName: $('#firstName').val(),
+                        lastName: $('#lastName').val(),
+                        email: $('#email').val(),
+                        phone: $('#phone').val(),
+                        address: $('#address').val(),
+                        city: $('#city').val(),
+                        district: $('#district').val(),
+                        note: $('#note').val()
+                    },
+                    paymentMethod: paymentMethod,
+                    items: cart,
+                    subtotal: calculateSubtotal(),
+                    shipping: 30000,
+                    total: calculateTotal(),
+                    date: new Date().toISOString()
+                };
+                // Lưu đơn hàng (trong thực tế sẽ gửi đến server)
+                localStorage.setItem('currentOrder', JSON.stringify(order));
+                // Xóa giỏ hàng
+                localStorage.removeItem('cart');
+                updateCartCount();
+                // Hiển thị thông báo thành công
+                alert('Đơn hàng của bạn đã được đặt thành công! Cảm ơn bạn đã mua sắm tại Vuong-Fruit.');
+                // Chuyển hướng về trang chủ
+                window.location.href = 'index.html';
+            });
+        });
+        // Hàm load giỏ hàng
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                $('#cart-items').html(`
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <p>Giỏ hàng của bạn đang trống</p>
+                            <a href="products.html" class="btn btn-primary">Mua sắm ngay</a>
+                        </td>
+                    </tr>
+                `);
+                updateSummary();
+                return;
+            }
+            let html = '';
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                html += `
+                    <tr class="cart-item" data-id="${item.id}">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover;" class="me-3">
+                                <div>
+                                    <h6 class="mb-0">${item.name}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${formatPrice(item.price)} đ</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-sm btn-outline-secondary quantity-minus quantity-btn" data-id="${item.id}">-</button>
+                                <input type="number" class="form-control quantity-input mx-2" data-id="${item.id}" value="${item.quantity}" min="1">
+                                <button class="btn btn-sm btn-outline-secondary quantity-plus quantity-btn" data-id="${item.id}">+</button>
+                            </div>
+                        </td>
+                        <td>${formatPrice(itemTotal)} đ</td>
+                        <td>
+                            <i class="fas fa-times remove-item" data-id="${item.id}"></i>
+                        </td>
+                    </tr>
+                `;
+            });
+            $('#cart-items').html(html);
+            updateSummary();
+        }
+        // Hàm cập nhật số lượng
+        function updateQuantity(id, change, newQuantity = null) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const itemIndex = cart.findIndex(item => item.id == id);
+            if (itemIndex !== -1) {
+                if (newQuantity !== null) {
+                    cart[itemIndex].quantity = newQuantity;
+                } else {
+                    cart[itemIndex].quantity += change;
+                    
+                    // Đảm bảo số lượng không nhỏ hơn 1
+                    if (cart[itemIndex].quantity < 1) {
+                        cart[itemIndex].quantity = 1;
+                    }
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+                updateCartCount();
+            }
+        }
+        // Hàm xóa sản phẩm khỏi giỏ hàng
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id != id);
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            updateCartCount();
+        }
+        // Hàm tính tổng phụ
+        function calculateSubtotal() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+        // Hàm tính tổng cộng
+        function calculateTotal() {
+            return calculateSubtotal() + 30000; // Phí vận chuyển cố định 30,000đ
+        }
+        // Hàm cập nhật tóm tắt đơn hàng
+        function updateSummary() {
+            const subtotal = calculateSubtotal();
+            const total = calculateTotal();
+            
+            $('#subtotal').text(formatPrice(subtotal) + ' đ');
+            $('#total').text(formatPrice(total) + ' đ');
+        }
+        // Hàm cập nhật số lượng giỏ hàng
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            $('.cart-count').text(totalItems);
+        }
+        // Hàm định dạng giá
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+    </script>
+</body>
+</html>
